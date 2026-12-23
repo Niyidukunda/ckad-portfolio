@@ -1,0 +1,21 @@
+root@controlplane:~$ kubectl run my-first-app --image=nginx
+pod/my-first-app created
+root@controlplane:~$ kubectl get pods
+NAME           READY   STATUS    RESTARTS   AGE
+my-first-app   1/1     Running   0          97s
+root@controlplane:~$ kubectl run my-my-first-app --image=nginx --dry-run=client -o yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: my-my-first-app
+  name: my-my-first-app
+spec:
+  containers:
+  - image: nginx
+    name: my-my-first-app
+    resources: {}
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}
+root@controlplane:~$ 
